@@ -7,7 +7,7 @@
 | 20XXXXXX |  | m2_catalog |
 | 20XXXXXX |  | m3_cart |
 | 20XXXXXX |  | m4_orders |
-| 20XXXXXX |  | m5_admin |
+| 202400521 | Abdullaziz Abdulla | m5_admin |
 
 ## Weekly contribution log (optional)
 | Week | Student | What I did (module, files, PRs) |
