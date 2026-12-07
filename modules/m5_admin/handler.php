@@ -1,11 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/**
- * m5_admin — product CRUD and sales report (see contracts/admin.md).
- * Every endpoint is for admins only.
- */
-
 $rest = $GLOBALS['__route']['rest'] ?? '';
 $method = http_method();
 $pdo = db();
