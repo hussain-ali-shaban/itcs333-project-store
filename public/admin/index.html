@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Campus Marketplace</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    form { margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 24px; }
+    th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+    .error-banner { background: #fdecea; color: #b71c1c; padding: 10px; display: none; }
+  </style>
+</head>
+<body>
+  <h1>Admin</h1>
+  <div id="error-banner" class="error-banner" role="alert"></div>
+  <p id="message" role="status"></p>
+
+  <h2>Login</h2>
+  <form id="login-form">
+    <input name="username" placeholder="Username" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <button>Login</button>
+  </form>
+
+  <h2>Add or edit product</h2>
+  <form id="product-form">
+    <input name="id" type="number" min="1" placeholder="ID (empty = new)">
+    <input name="name" placeholder="Name" required>
+    <input name="category_id" type="number" min="1" placeholder="Category ID" required>
+    <input name="price" type="number" min="0" step="0.01" placeholder="Price" required>
+    <input name="stock" type="number" min="0" placeholder="Stock" required>
+    <button>Save</button>
+  </form>
+
+  <h2>Products</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+    <tbody id="products"></tbody>
+  </table>
+
+  <h2>Sales report</h2>
+  <button id="report-button">Load report</button>
+  <p>Revenue: <strong id="revenue">-</strong></p>
+  <table>
+    <thead><tr><th>Order</th><th>User</th><th>Total</th><th>Date</th></tr></thead>
+    <tbody id="sales"></tbody>
+  </table>
+
+  <script src="admin.js"></script>
+</body>
+</html>
