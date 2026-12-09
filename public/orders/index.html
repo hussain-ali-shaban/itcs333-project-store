@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My orders - Campus Marketplace</title>
+  <link rel="stylesheet" href="/orders/orders.css">
+</head>
+<body>
+  <header>
+    <h1>Campus Marketplace</h1>
+    <nav>
+      <a href="/index.html">Home</a>
+      <a href="/cart/">Cart</a>
+      <a href="/orders/checkout.html">Checkout</a>
+      <a href="/orders/">My orders</a>
+    </nav>
+  </header>
+  <main>
+    <div id="error-banner" class="error-banner" role="alert"></div>
+    <section>
+      <h2>My orders</h2>
+      <p id="orders-status" class="status">Loading your orders...</p>
+      <div id="orders-list" class="start-hidden">
+        <table>
+          <caption>Your orders, newest first</caption>
+          <thead>
+            <tr>
+              <th scope="col">Order</th>
+              <th scope="col">Date</th>
+              <th scope="col">Total</th>
+              <th scope="col">Details</th>
+            </tr>
+          </thead>
+          <tbody id="history-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="order-detail" class="start-hidden">
+      <h2>Order details</h2>
+      <p id="detail-status" class="status"></p>
+      <div id="detail-content"></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+  <script src="/orders/orders.js"></script>
+</body>
+</html>
