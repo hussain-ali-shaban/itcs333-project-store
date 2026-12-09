@@ -6,3 +6,4 @@ vendor/
 *.sqlite-wal
 *.sqlite-shm
 tests/.active_modules
+.phpunit.result.cache
