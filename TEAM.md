@@ -3,7 +3,7 @@
 ## Members & module allocation
 | Student ID | Name | Module(s) owned |
 |---|---|---|
-| 20XXXXXX |  | m1_auth |
+| 202407061 | Yasser Ammar Al Masri | m1_auth |
 | 20XXXXXX |  | m2_catalog |
 | 202101055 | Omar Alsayed | m3_cart |
 | 202404343 | Ali Hasan Hameed Jaafar | m4_orders |
