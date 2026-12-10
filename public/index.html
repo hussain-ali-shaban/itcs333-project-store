@@ -4,28 +4,214 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Campus Marketplace</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; }
-    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; }
-    main { padding: 24px; }
-    .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
-      padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; }
-    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card { border: 1px solid #ccc; border-radius: 6px; padding: 12px; }
-  </style>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
 </head>
 <body>
-  <header>
-    <h1>Campus Marketplace</h1>
-    <nav id="nav"></nav>
+
+  <!-- Sticky White Topbar -->
+  <header class="cm-topbar sticky-top">
+    <div class="container py-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <a href="#catalog" data-route="catalog" class="d-flex align-items-center gap-2 text-decoration-none text-dark fw-bold fs-5">
+        <span class="cm-brand-mark">CM</span>
+        <span>Campus Marketplace</span>
+      </a>
+
+      <nav aria-label="Primary" class="d-flex flex-wrap align-items-center gap-1" id="primary-nav"></nav>
+
+      <div class="d-flex align-items-center gap-2" id="account-controls"></div>
+    </div>
   </header>
-  <main>
-    <div id="error-banner" class="error-banner" role="alert"></div>
-    <section id="app">
-      <h2>Products</h2>
-      <div id="product-list" class="products"></div>
+
+  <main class="container py-4">
+    <!-- Graceful Degradation Banner (preserved ID for starter contract) -->
+    <div id="error-banner" class="alert alert-danger alert-dismissible fade show" role="alert" style="display: none;">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      <span id="error-text"></span>
+      <button type="button" class="btn-close" id="dismiss-banner" aria-label="Close"></button>
+    </div>
+
+    <!-- VIEW 1: CATALOG (m2_catalog) -->
+    <section id="panel-catalog" data-panel="catalog">
+      <div class="cm-hero p-4 p-md-5 mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+          <span class="badge bg-light text-dark mb-2">Student Storefront</span>
+          <h1 class="h3 fw-bold mb-1">Campus Essentials, Ready for Pickup</h1>
+          <p class="mb-0 text-white-50">Browse textbooks, electronics, and supplies across campus departments.</p>
+        </div>
+        <div class="text-md-end">
+          <span class="small text-white-50 d-block">Catalog Status</span>
+          <strong id="catalog-count">Loading items...</strong>
+        </div>
+      </div>
+
+      <form id="filter-form" class="cm-card p-3 mb-4">
+        <div class="row g-2 align-items-center">
+          <div class="col-md-6">
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+              <input id="filter-query" type="search" class="form-control border-start-0" placeholder="Search by product name...">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <select id="filter-category" class="form-select" aria-label="Filter by category">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+          <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-accent flex-fill">Filter</button>
+            <button type="button" id="filter-reset" class="btn btn-outline-secondary" title="Reset filters">
+              <i class="bi bi-arrow-counterclockwise"></i>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div id="product-list" class="row g-3"></div>
+    </section>
+
+    <!-- VIEW 2: CART (m3_cart) -->
+    <section id="panel-cart" data-panel="cart" class="d-none">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h2 class="h4 fw-bold mb-0">Shopping Cart</h2>
+          <p class="text-muted small mb-0">Adjust item quantities before placing your order.</p>
+        </div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-route="catalog">
+          <i class="bi bi-arrow-left me-1"></i>Continue Shopping
+        </button>
+      </div>
+      <div id="cart-container"></div>
+    </section>
+
+    <!-- VIEW 3: ORDERS (m4_orders) -->
+    <section id="panel-orders" data-panel="orders" class="d-none">
+      <div class="mb-3">
+        <h2 class="h4 fw-bold mb-0">Order History</h2>
+        <p class="text-muted small mb-0">Review past purchases and inspect itemized receipts.</p>
+      </div>
+      <div id="orders-container"></div>
+    </section>
+
+    <!-- VIEW 4: ACCOUNT / AUTH (m1_auth) -->
+    <section id="panel-account" data-panel="account" class="d-none">
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-5">
+          <div class="cm-card p-4 h-100">
+            <h2 class="h5 fw-bold mb-1">Sign In</h2>
+            <p class="text-muted small mb-4">Access your saved cart and order history.</p>
+            <form id="login-form">
+              <div class="mb-3">
+                <label class="form-label small fw-semibold" for="login-username">Username</label>
+                <input id="login-username" name="username" class="form-control" required>
+              </div>
+              <div class="mb-4">
+                <label class="form-label small fw-semibold" for="login-password">Password</label>
+                <input id="login-password" name="password" type="password" class="form-control" required>
+              </div>
+              <button type="submit" class="btn btn-accent w-100 fw-semibold">Sign In</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="cm-card p-4 h-100">
+            <h2 class="h5 fw-bold mb-1">Create Account</h2>
+            <p class="text-muted small mb-4">Register a new student account in seconds.</p>
+            <form id="register-form">
+              <div class="mb-3">
+                <label class="form-label small fw-semibold" for="reg-username">Username</label>
+                <input id="reg-username" name="username" maxlength="50" class="form-control" placeholder="Up to 50 characters" required>
+              </div>
+              <div class="mb-4">
+                <label class="form-label small fw-semibold" for="reg-password">Password</label>
+                <input id="reg-password" name="password" type="password" class="form-control" required>
+              </div>
+              <button type="submit" class="btn btn-dark w-100 fw-semibold">Register</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: ADMIN DASHBOARD (m5_admin) -->
+    <section id="panel-admin" data-panel="admin" class="d-none">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+          <h2 class="h4 fw-bold mb-0">Store Administration</h2>
+          <p class="text-muted small mb-0">Manage catalog inventory and monitor store revenue.</p>
+        </div>
+        <div class="cm-card px-3 py-2 d-flex align-items-center gap-3">
+          <span class="text-muted small">Total Revenue</span>
+          <strong class="fs-5 text-success" id="admin-revenue">$0.00</strong>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="cm-card p-4">
+            <h3 class="h6 fw-bold mb-3" id="admin-editor-heading">New Product</h3>
+            <form id="admin-product-form">
+              <input type="hidden" id="admin-product-id" name="id">
+              <div class="mb-2">
+                <label class="form-label small fw-semibold" for="admin-category-select">Category</label>
+                <select id="admin-category-select" name="category_id" class="form-select" required></select>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small fw-semibold" for="admin-name-input">Product Name</label>
+                <input id="admin-name-input" name="name" maxlength="100" class="form-control" required>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label class="form-label small fw-semibold" for="admin-price-input">Price ($)</label>
+                  <input id="admin-price-input" name="price" type="number" step="0.01" min="0" class="form-control" required>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small fw-semibold" for="admin-stock-input">Stock</label>
+                  <input id="admin-stock-input" name="stock" type="number" min="0" class="form-control" required>
+                </div>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-accent flex-fill">Save Product</button>
+                <button type="button" id="admin-form-reset" class="btn btn-outline-secondary">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="cm-card p-3 mb-4">
+            <h3 class="h6 fw-bold mb-3">Inventory</h3>
+            <div class="table-responsive" id="admin-products-table"></div>
+          </div>
+
+          <div class="cm-card p-3">
+            <h3 class="h6 fw-bold mb-3">Sales Ledger</h3>
+            <div class="table-responsive" id="admin-sales-table"></div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
+
+  <!-- Order Receipt Modal -->
+  <div class="modal fade" id="orderReceiptModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="receipt-modal-title">Order Receipt</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="receipt-modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container for Non-Blocking Notifications -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-stack"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
