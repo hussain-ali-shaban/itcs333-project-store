@@ -10,7 +10,6 @@
 </head>
 <body>
 
-  <!-- Sticky White Topbar -->
   <header class="cm-topbar sticky-top">
     <div class="container py-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
       <a href="#catalog" data-route="catalog" class="d-flex align-items-center gap-2 text-decoration-none text-dark fw-bold fs-5">
@@ -25,14 +24,12 @@
   </header>
 
   <main class="container py-4">
-    <!-- Graceful Degradation Banner (preserved ID for starter contract) -->
     <div id="error-banner" class="alert alert-danger alert-dismissible fade show" role="alert" style="display: none;">
       <i class="bi bi-exclamation-triangle-fill me-2"></i>
       <span id="error-text"></span>
       <button type="button" class="btn-close" id="dismiss-banner" aria-label="Close"></button>
     </div>
 
-    <!-- VIEW 1: CATALOG (m2_catalog) -->
     <section id="panel-catalog" data-panel="catalog">
       <div class="cm-hero p-4 p-md-5 mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
         <div>
@@ -71,7 +68,6 @@
       <div id="product-list" class="row g-3"></div>
     </section>
 
-    <!-- VIEW 2: CART (m3_cart) -->
     <section id="panel-cart" data-panel="cart" class="d-none">
       <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
@@ -85,7 +81,6 @@
       <div id="cart-container"></div>
     </section>
 
-    <!-- VIEW 3: ORDERS (m4_orders) -->
     <section id="panel-orders" data-panel="orders" class="d-none">
       <div class="mb-3">
         <h2 class="h4 fw-bold mb-0">Order History</h2>
@@ -94,7 +89,6 @@
       <div id="orders-container"></div>
     </section>
 
-    <!-- VIEW 4: ACCOUNT / AUTH (m1_auth) -->
     <section id="panel-account" data-panel="account" class="d-none">
       <div class="row g-4 justify-content-center">
         <div class="col-lg-5">
@@ -135,7 +129,6 @@
       </div>
     </section>
 
-    <!-- VIEW 5: ADMIN DASHBOARD (m5_admin) -->
     <section id="panel-admin" data-panel="admin" class="d-none">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
@@ -195,7 +188,6 @@
     </section>
   </main>
 
-  <!-- Order Receipt Modal -->
   <div class="modal fade" id="orderReceiptModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -208,7 +200,6 @@
     </div>
   </div>
 
-  <!-- Toast Container for Non-Blocking Notifications -->
   <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-stack"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
