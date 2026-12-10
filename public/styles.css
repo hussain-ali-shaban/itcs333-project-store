@@ -21,8 +21,8 @@ body {
 }
 
 .cm-topbar {
-  background: var(--cm-surface);
-  border-bottom: 1px solid var(--cm-border);
+    background: var(--cm-surface);
+    border-bottom: 1px solid var(--cm-border);
 }
 
 .cm-brand-mark {
