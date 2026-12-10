@@ -1,0 +1,106 @@
+:root {
+    --cm-bg: #f6f7f9;
+    --cm-surface: #ffffff;
+    --cm-ink: #14181f;
+    --cm-muted: #5c6675;
+    --cm-accent: #0f766e;
+    --cm-accent-hover: #0d5e58;
+    --cm-accent-soft: #e6f4f1;
+    --cm-border: #e2e6ec;
+}
+
+body {
+    background-color: var(--cm-bg);
+    color: var(--cm-ink);
+    font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+.cm-topbar {
+    background: var(--cm-surface);
+    border-bottom: 1px solid var(--cm-border);
+}
+
+.cm-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--cm-accent);
+    color: #fff;
+    font-weight: 700;
+}
+
+.cm-nav-pill {
+    border-radius: 8px;
+    font-weight: 500;
+    color: var(--cm-muted);
+    padding: 0.45rem 0.85rem;
+    transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.cm-nav-pill:hover {
+    background: var(--cm-bg);
+    color: var(--cm-ink);
+}
+
+.cm-nav-pill.active {
+    background: var(--cm-accent-soft);
+    color: var(--cm-accent);
+    font-weight: 600;
+}
+
+.btn-accent {
+    background-color: var(--cm-accent);
+    border-color: var(--cm-accent);
+    color: #fff;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+    background-color: var(--cm-accent-hover);
+    border-color: var(--cm-accent-hover);
+    color: #fff;
+}
+
+.cm-card {
+    background: var(--cm-surface);
+    border: 1px solid var(--cm-border);
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
+}
+
+.cm-product-card {
+    transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.cm-product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(16, 24, 40, 0.08);
+}
+
+.cm-category-chip {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    background: var(--cm-accent-soft);
+    color: var(--cm-accent);
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+}
+
+.cm-hero {
+    background: linear-gradient(135deg, #111827 0%, #0f766e 100%);
+    color: #fff;
+    border-radius: 16px;
+}
